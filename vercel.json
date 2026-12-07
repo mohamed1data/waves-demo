@@ -1,0 +1,18 @@
+{
+ "$schema":"https://openapi.vercel.sh/vercel.json",
+ "framework":null,
+ "buildCommand":"npm run build",
+ "outputDirectory":"public",
+ "functions":{"api/index.js":{"maxDuration":30}},
+ "rewrites":[
+  {"source":"/api/:action","destination":"/api/index?action=:action"},
+  {"source":"/manager","destination":"/manager.html"},
+  {"source":"/cashier","destination":"/cashier.html"},
+  {"source":"/setup","destination":"/setup.html"},
+  {"source":"/t/:token","destination":"/index.html"}
+ ],
+ "headers":[
+  {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}]},
+  {"source":"/api/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]}
+ ]
+}
